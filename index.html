@@ -692,7 +692,7 @@
 
     <div class="edu-grid reveal">
       <div class="edu-card">
-        <span class="edu-badge">CGPA: 7.88</span>
+        <span class="edu-badge">CGPA: 8.07</span>
         <h3>Manav Rachna University</h3>
         <p class="edu-sub">B.Tech - Computer Science &amp; Engineering (AI &amp; ML)</p>
         <p class="edu-meta">2024 — 2028 | In collaboration with Xebia</p>
@@ -747,6 +747,20 @@
     </div>
     
     <div class="projects-grid">
+
+      <!-- PROJECT: SECUREVAULT -->
+      <div class="proj-card c-teal reveal project-toggle" onclick="toggleDetails('securevault-details')">
+        <div class="proj-tag-row">
+          <span class="proj-tag tag-teal">Cybersecurity · Cryptography</span>
+          <span class="proj-year">PBL</span>
+        </div>
+        <h3>SecureVault Password Manager</h3>
+        <p>A locally hosted password manager for securely storing and managing account credentials with authenticated encryption, a password generator, and protected CRUD workflows.</p>
+        <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
+          <span class="mini-tag">Python</span><span class="mini-tag">Flask</span><span class="mini-tag">SQLite</span><span class="mini-tag">AES-256-CBC</span>
+        </div>
+        <span class="proj-corner">🔐</span>
+      </div>
 
       <!-- PROJECT 1: LUNAR -->
       <div class="proj-card c-purple reveal project-toggle" onclick="toggleDetails('lunar-details')">
@@ -822,6 +836,50 @@
 
     <!-- DYNAMIC DETAIL PANELS CONTAINER -->
     <div class="project-details-container">
+
+      <!-- SECUREVAULT DETAILS -->
+      <div id="securevault-details" class="details-box">
+        <div class="details-head">
+          <h2>SecureVault — A Secure Password Manager</h2>
+          <span>Project-Based Learning · Cybersecurity &amp; Cryptography</span>
+        </div>
+        <p class="details-intro">SecureVault is a locally hosted web application for organizing website credentials. It demonstrates how password verification, encryption, integrity checks, session handling, and database operations fit together in a practical application.</p>
+
+        <div class="details-grid">
+          <div class="detail-card">
+            <h4>🎯 Problem &amp; Objectives</h4>
+            <p>Reusing passwords or keeping them in unprotected notes can expose multiple accounts. SecureVault provides one place to add, view, edit, search, and delete credentials, while keeping credential fields encrypted in the database.</p>
+          </div>
+          <div class="detail-card">
+            <h4>🧰 Technology Stack</h4>
+            <p>Python and Flask power the application; HTML, CSS, and JavaScript provide the interface; SQLite stores user verifier data and encrypted credential records.</p>
+          </div>
+          <div class="detail-card">
+            <h4>🔐 Password Verification &amp; Keys</h4>
+            <p>A salted SHA-256 verifier is used for master-password verification and key generation. Separate AES and HMAC keys are maintained. Random salts and IVs are generated with Python’s <code>secrets</code> module.</p>
+          </div>
+          <div class="detail-card">
+            <h4>🛡️ Encryption &amp; Integrity</h4>
+            <p>Credential data is encrypted with AES-256-CBC and PKCS#7 padding using a fresh random 16-byte IV for each record. HMAC-SHA256 uses Encrypt-then-MAC and authenticates the user ID, credential ID, IV, and ciphertext.</p>
+          </div>
+          <div class="detail-card">
+            <h4>⚙️ Architecture &amp; Workflow</h4>
+            <p>After unlock, the server keeps keys in an in-memory KeyStore with a 900-second idle timeout. The session cookie contains the user ID, unlock token, and CSRF token, but not encryption keys. SQLite stores verifier and salt values plus encrypted credential records—not plaintext credential fields.</p>
+          </div>
+          <div class="detail-card">
+            <h4>✨ Features &amp; Safeguards</h4>
+            <p>Credential CRUD, search, and password generation are supported. The browser uses <code>crypto.getRandomValues()</code> for generated passwords. CSRF tokens protect state-changing requests, and parameterized SQL is used for database queries.</p>
+          </div>
+          <div class="detail-card">
+            <h4>⚠️ Limitations</h4>
+            <p>Single-pass SHA-256 is not a production-grade password KDF. The app is designed for local Flask use; its in-memory KeyStore does not share keys across multiple server processes. There is no cloud sync, and the project is not production-ready.</p>
+          </div>
+          <div class="detail-card">
+            <h4>🔭 Future Scope</h4>
+            <p>Future work could adopt a dedicated password KDF, add a carefully designed shared key store for multi-process hosting, and explore secure backup or synchronization after a full security review.</p>
+          </div>
+        </div>
+      </div>
       
       <!-- LUNAR DETAILS -->
       <div id="lunar-details" class="details-box">
@@ -952,15 +1010,37 @@
     </div>
     <div class="roles-grid">
       
-      <!-- Role 1 -->
+      <!-- Role: Secretary, Student Welfare Council -->
       <div class="role-card reveal" style="--role-color: var(--accent2);">
         <div class="role-top">
           <div class="role-dot"></div>
-          <span class="role-duration">2025 - Present</span>
+          <span class="role-duration">2026 - Present</span>
+        </div>
+        <h4>Secretary</h4>
+        <span>Student Welfare Council, Manav Rachna University</span>
+        <p class="role-desc">Serving as Secretary of the overall Student Welfare Council.</p>
+      </div>
+
+      <!-- Role: Vice President, Umang Society -->
+      <div class="role-card reveal" style="--role-color: var(--teal);">
+        <div class="role-top">
+          <div class="role-dot"></div>
+          <span class="role-duration">2026 - Present</span>
+        </div>
+        <h4>Vice President</h4>
+        <span>Umang Society, Student Welfare</span>
+        <p class="role-desc">Serving as Vice President of Umang Society under Student Welfare.</p>
+      </div>
+
+      <!-- Role: Editorial Head -->
+      <div class="role-card reveal" style="--role-color: var(--accent2);">
+        <div class="role-top">
+          <div class="role-dot"></div>
+          <span class="role-duration">2025 - 2026</span>
         </div>
         <h4>Editorial Head</h4>
         <span>Student Welfare, Manav Rachna University</span>
-        <p class="role-desc">Managing core content plans, review steps, and team workflows across major campus newsletters and institutional reports.</p>
+        <p class="role-desc">Managed core content plans, review steps, and team workflows across major campus newsletters and institutional reports.</p>
       </div>
 
       <!-- Role 2 -->
